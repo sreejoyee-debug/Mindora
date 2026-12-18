@@ -23,3 +23,6 @@ env/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Generated Cloudflare Pages assets
+public/

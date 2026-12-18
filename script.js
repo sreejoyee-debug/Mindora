@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const API_URL = 'https://mindora-n0nb.onrender.com'; 
+  const API_URL = '/api/predict';
   const TIMEOUT_MS = 20000;
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -470,7 +470,7 @@
           });
           showError('The server did not accept some of your answers. The fields to fix are highlighted in the form.', 'validation');
         } else {
-          showError(`The prediction service returned an error (${response.status}). Check the FastAPI terminal for details, then try again.`, 'network');
+          showError(`The prediction service returned an error (${response.status}). Check the Cloudflare Pages Function and model API logs, then try again.`, 'network');
         }
         return;
       }
@@ -486,7 +486,7 @@
       if (err && err.name === 'AbortError') {
         showError('The request took too long. Make sure the model has finished loading, then try again.', 'network');
       } else {
-        showError('Cannot reach the API at 127.0.0.1:2200. Start it with: uvicorn main:app --port 2200 --reload', 'network');
+        showError('Cannot reach the prediction service through Cloudflare. Check the deployment and try again.', 'network');
       }
     } finally {
       clearTimeout(timer);
