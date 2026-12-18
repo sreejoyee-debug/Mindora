@@ -7,7 +7,7 @@ The static website is hosted on Cloudflare Pages. A Pages Function exposes `/api
 
 1. Make sure the FastAPI service is deployed and responds at `https://mindora-n0nb.onrender.com/predict`.
 2. In Cloudflare, create a Pages project connected to this repository. Use no framework, set the build command to `node scripts/build-pages.mjs`, and set the build output directory to `public`.
-3. In the Pages project settings, add the `MINDORA_API_ORIGIN` environment variable for both Production and Preview. Set it to the API's origin only, for example `https://mindora-n0nb.onrender.com` (no `/predict` suffix).
+3. Keep `MINDORA_API_ORIGIN` in `wrangler.toml` set to the API's origin only (no `/predict` suffix). Wrangler is the source of truth for Pages Function runtime variables.
 4. Deploy the project. Pages builds only `index.html`, `style.css`, and `script.js` into `public`, so the model, notebook, and dataset are not published as website assets. The Pages Function is discovered from `functions/api/predict.js`.
 
 The website calls its same-origin `/api/predict` route, so the browser does not need direct cross-origin access to Render. Render may take longer to answer after an idle period; adjust the frontend request timeout in `script.js` if your Render plan's cold start exceeds it.
